@@ -1,0 +1,43 @@
+name: Multi-OS Testing - Adarsh
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  test-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testing on Ubuntu
+        run: echo "Testing on Ubuntu..."
+
+      - name: Display OS Info
+        run: uname -a
+
+      - name: Create Test File
+        run: echo "Ubuntu test by Adarsh" > test-ubuntu.txt
+
+      - name: Display File Contents
+        run: cat test-ubuntu.txt
+
+      - name: Finish Ubuntu Test
+        run: echo "Ubuntu tests completed"
+
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Testing on Windows
+        run: echo "Testing on Windows..."
+
+      - name: Display OS Info
+        run: systeminfo
+
+      - name: Create Test File
+        run: echo "Windows test by Adarsh" > test-windows.txt
+
+      - name: Display File Contents
+        run: type test-windows.txt
+
+      - name: Finish Windows Test
+        run: echo "Windows tests completed"
